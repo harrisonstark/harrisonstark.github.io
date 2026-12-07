@@ -1,0 +1,104 @@
+<article class="blog-post">
+
+  <h1>No LLM in the Loop: Building Stark Taste</h1>
+
+  <p class="post-meta">12/06/2026 &middot; Harrison Stark</p>
+
+  <p>
+    Stark Taste started as tooling for a selfish problem: I already keep a rated anime list, and every recommendation surface I used kept answering a different question than the one I was asking. They optimized for what is popular, what is trending, or what is adjacent to a title I just finished. I wanted something that treated my scores as a dialect, including the shows I quit, and turned that into a map of what else might fit.
+  </p>
+
+  <p>
+    The product that came out of that is live at <a href="https://starktaste.com" target="_blank" rel="noreferrer noopener">starktaste.com</a>. The short version of how it works is boring on purpose. You enter a public MyAnimeList or AniList username. Stark Taste pulls the list, bakes a personal ranker and a constellation graph, and serves a map of what you have already watched next to ranked discoveries calibrated to how you actually score. There is no chat box. There is no model rewriting your taste into prose. The landing page says it directly: built on math, not AI. No LLMs.
+  </p>
+
+  <a href="../../files/images/stark_taste_map.jpg" target="_blank" rel="noreferrer noopener" class="image-a">
+    <img src="../../files/images/stark_taste_map.jpg" alt="Stark Taste constellation map with colored nodes for completed, watching, plan, on hold, and discover titles" class="image-img">
+  </a>
+  <p class="image-caption">The constellation map: finished titles in gold, discovers in cool blue, pan and zoom only.</p>
+
+  <h2>Why Not Just Ask a Language Model</h2>
+
+  <p>
+    An LLM can absolutely talk about anime. It has read more reviews, synopsis pages, and forum arguments than any single person will. That is also why I did not want one in the ranking loop. A chatbot is good at sounding like it understands your taste. It is much worse at being inspectable, cheap to rebuild, and honest about the difference between “this is popular with people like the median internet” and “this matches the shape of your list.”
+  </p>
+
+  <p>
+    Stark Taste uses a shared anime catalog with thematic tags, builds TF-IDF features over that text, compresses them with truncated SVD, and trains a small histogram gradient boosting regressor on your list. At bake time those pieces get blended with content nearest neighbors and soft catalog nudges, then adapted onto your rating language. The API that serves the product does not retrain anything. It reads parquet files and a joblib ranker. If the blend weights change, you rebuild. That constraint is the point. Ranking is a batch decision, not a conversation.
+  </p>
+
+  <h2>Your List Is Allowed to Hate Things</h2>
+
+  <p>
+    Most recommenders quietly underuse the most informative negative signal people leave behind: drops. In Stark Taste, a dropped show is a hard reject. It trains as a very low target with high weight, stays visible on the map in red if you want to see it, and never comes back through Discover. Finished titles also leave Discover, because the product is not trying to re-sell you what you already completed.
+  </p>
+
+  <p>
+    The other underrated signal is the opposite problem. A lot of people finish shows and never score them. Those rows still train. If you have scored completes, unscored ones get imputed from your median. If the whole list is unscored, the bake still has something to work with instead of pretending the user has no taste yet. Plan-to-watch stays on the map as open queue, not as a fake rating.
+  </p>
+
+  <p>
+    Display scores get a second pass so the product speaks your dialect. Someone who lives in the high nines and someone who averages a seven should not share a fake absolute scale. Tens stay rare on purpose. The model is allowed to be confident without turning every strong pick into a perfect ten.
+  </p>
+
+  <h2>A Map Instead of a Feed</h2>
+
+  <p>
+    The constellation is not a live physics toy. Neighborhoods are baked with t-SNE so similar shows sit together, then lightly polished. The client pans and zooms. Gold means finished. Cool blues mean discover. That color split sounds cosmetic until you use the product for a while. A feed wants you to keep scrolling. A map wants you to notice islands: the corner of your taste that is quiet slow television, the cluster you keep dropping, the blue fringe that keeps showing up next to things you love.
+  </p>
+
+  <p>
+    Discover itself is not one ranked list pretending to be three moods. Similar, Mix, and Explore are lanes over the same bake, sorted by how much neighborhood signal versus model signal is doing the work. Free users get the top five. Premium goes deeper, with filters for era, type, season, and vibe, plus CSV export if you want the boring useful version of the same data.
+  </p>
+
+  <a href="../../files/images/stark_taste_picks.png" target="_blank" rel="noreferrer noopener" class="image-a">
+    <img src="../../files/images/stark_taste_picks.png" alt="Stark Taste Discover picks list with Similar, Mix, and Explore lanes and predicted scores" class="image-img">
+  </a>
+  <p class="image-caption">Discover lanes over one bake: Similar stays near favorites, Explore reaches further, Mix sits in between.</p>
+
+  <h2>Explanations Without a Chatbot</h2>
+
+  <p>
+    Why and Taste Portrait are deliberately not generated by a language model. Why looks at nearest loved embeddings, franchise-deduped neighbors, and hashed sentence templates over tags. Taste Portrait summarizes lean-in chips, finish patterns, and signature titles from the same artifacts. The copy can change without the scores changing, which is exactly the separation I wanted. If an explanation sounds wrong, that is a template or neighbor problem, not a ranking problem wearing a confident paragraph.
+  </p>
+
+  <a href="../../files/images/stark_taste_portrait.png" target="_blank" rel="noreferrer noopener" class="image-a">
+    <img src="../../files/images/stark_taste_portrait.png" alt="Stark Taste Portrait sheet summarizing lean-in genres and defining shows" class="image-img">
+  </a>
+  <p class="image-caption">Taste Portrait: lean-in tags, defining shows, and studio patterns from the bake — no chat model involved.</p>
+
+  <p>
+    Compare takes a friend’s public username and surfaces the social version of the same idea: both want, together, clashes, in common, they loved, you loved. Dropped titles never contribute. Would I like this? is the single-title version for Premium users: paste a MAL or AniList URL or a title, get a predicted score and a short explanation. None of these features need a model that can write poetry about Mushishi. They need a model that already decided where Mushishi sits relative to your list.
+  </p>
+
+  <a href="../../files/images/stark_taste_check.png" target="_blank" rel="noreferrer noopener" class="image-a">
+    <img src="../../files/images/stark_taste_check.png" alt="Stark Taste Would I like this check for Black Clover with predicted score and nearest neighbors" class="image-img">
+  </a>
+  <p class="image-caption">Would I like this?: one title in, a predicted score and nearest neighbors out.</p>
+
+  <a href="../../files/images/stark_taste_compare.png" target="_blank" rel="noreferrer noopener" class="image-a">
+    <img src="../../files/images/stark_taste_compare.png" alt="Stark Taste Compare view against a friend’s public MyAnimeList username" class="image-img">
+  </a>
+  <p class="image-caption">Compare against a public username: overlap stats plus together / clashes / both want lanes.</p>
+
+  <h2>What Shipped, What Didn’t</h2>
+
+  <p>
+    Anime is the mature path and available to everyone. Manga and TV are live for Forever Premium. TV is the interesting exception because there is no public MAL-style list to lean on. You build an owned list in-app, choose a rating scale, and when two shows land on the same score the product opens a better-or-worse duel instead of forcing another integer. Books, movies, and music are promised for Forever when each catalog is honest enough to launch. The movie pipeline in particular taught me that a wrong title match is worse than a miss. Shipping a confident recommendation for the wrong film is not a soft failure.
+  </p>
+
+  <p>
+    Under the hood the kinds do not cross-write. Anime, manga, TV, and the coming media each keep their own identifiers and weekly catalog jobs. Accounts can rebuild when the catalog revises without burning the normal reload quota. There is even a tiny Star Catch minigame while a first bake is queued, because waiting for embeddings to become a map is otherwise just a progress bar.
+  </p>
+
+  <h2>What I Am Optimizing For</h2>
+
+  <p>
+    Stark Taste is not trying to replace talking about shows with friends. It is trying to make a rated list do more work than a sorted spreadsheet. The bets are fairly specific. Negatives matter. Unscored finishes still count. Ranking should be rebuildable and inspectable. Explanations should describe the bake instead of improvising around it. A constellation is a better object for taste than another infinite feed.
+  </p>
+
+  <p>
+    If you already keep a public list, you can try the free map without making an account first. Premium unlocks the deeper list, Why, Compare, Would I like this?, and the Forever media lanes as they launch. I built it because I wanted the tool. Shipping it meant accepting that other people’s lists are messier than mine, that catalog metadata is uneven across media, and that “no LLM” is not a purity pose so much as an engineering boundary that keeps the product honest about what it knows.
+  </p>
+
+</article>

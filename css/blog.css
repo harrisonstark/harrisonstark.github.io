@@ -198,6 +198,28 @@ header.masthead {
     color: #000;
 }
 
+.blog-post .image-a {
+    display: block;
+    margin: 28px auto 8px;
+    max-width: 360px;
+    text-align: center;
+}
+
+.blog-post .image-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+}
+
+.blog-post .image-caption {
+    margin: 0 auto 28px;
+    max-width: 360px;
+    font-size: 0.9em;
+    color: #555;
+    text-align: center;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
     .container {
