@@ -1,0 +1,63 @@
+<article class="blog-post">
+
+  <h1>Fourteen Dollars a Month for One Keyword</h1>
+
+  <p class="post-meta">12/13/2026 &middot; Harrison Stark</p>
+
+  <p>
+    A friend was setting up Instagram automation. The job was small. If someone commented a keyword on his post, send them one private DM. That was it. The tool he was about to pay for charged about $14 a month, and it would keep charging that for as long as he left it on.
+  </p>
+
+  <p>
+    There is real value in having something done for you. Someone else handles the Meta app, the webhook, the downtime, and the weird inbox errors. I get why people pay for that. I still did not want him paying $14 every month for the rest of time when the behavior itself could be a very simple Go service. Fourteen dollars a month is about $150 a year. For that kind of savings, I thought it was worth hosting a little tool ourselves.
+  </p>
+
+  <h2>What I Built First</h2>
+
+  <p>
+    I started with the specific version he needed. One account, one keyword, one message. Someone comments the word, Instagram sends them a DM, and that is the end of the interaction. No public reply unless you ask for one. No message to anyone who did not use the keyword.
+  </p>
+
+  <p>
+    Once that was working, I pulled the one-off pieces out. The keyword, the message, the link, and the optional public reply all became settings. That generalized version is <a href="https://github.com/harrisonstark/mychat" target="_blank" rel="noreferrer noopener">mychat</a>. It is open source. You run it yourself.
+  </p>
+
+  <h2>What It Actually Does</h2>
+
+  <p>
+    mychat is a small webhook. Meta calls it when something happens on the account. If the comment matches the keyword, the service sends one private DM. You choose the word and the text. You can also turn on a link button, live comments, or a reply when someone DMs the keyword instead of commenting it.
+  </p>
+
+  <p>
+    Instagram adds its own line on top, the one that says they messaged you about a comment. The service only sends the message under that. The default text is not a promotion. It is just "Thanks for commenting." You replace that with whatever you actually want to say.
+  </p>
+
+  <p>
+    It runs in Docker behind nginx, because Meta will not call a bare HTTP address. The process itself is boring on purpose. Most of the time I spent was not on the HTTP server. It was on the edges Meta does not document cleanly.
+  </p>
+
+  <h2>The Annoying Parts</h2>
+
+  <p>
+    A comment only gets one private reply. That is the only DM Meta allows for that comment. A second message after it is a normal DM, and Instagram often rejects it until the person writes back. So the service does not try to send a follow-up. One message, then stop.
+  </p>
+
+  <p>
+    Tokens and hosts also depend on how the app was created. A newer Meta app does not talk to the same Graph host as an older Instagram Login app. Point the token at the wrong one and you get Invalid OAuth even though the token is fine. While the app is still unpublished, random followers do nothing. Only accounts with a role on the app fire webhooks, so you have to test from a second account.
+  </p>
+
+  <p>
+    The error I hit most was not a bad token. It was "not the thread owner." A private reply to a comment can go through while a later DM fails, because the inbox still owns the thread. You fix that in Meta Business Suite by making this app the default for conversation routing. Old DM tools left connected to the account can keep the thread even after your code is correct.
+  </p>
+
+  <h2>Why I Did It</h2>
+
+  <p>
+    I am not arguing that nobody should pay $14 a month. If you do not want to keep a container running, read Graph error codes, or touch Meta's dashboard, that price is a fair trade. Paying someone else is often the right call.
+  </p>
+
+  <p>
+    This was the other call. The product was a keyword and a DM. The bill was forever. For about $150 a year I would rather own a small Go service, run it on a machine I already have, and change the message when I want to without opening a subscription page.
+  </p>
+
+</article>
