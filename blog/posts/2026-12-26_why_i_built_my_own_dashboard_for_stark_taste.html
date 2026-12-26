@@ -35,11 +35,7 @@
   <h2>Technical addendum</h2>
 
   <p>
-    I really like the way Grafana lets you import and export a dashboard as JSON, and I like having a chat edit that JSON directly. I wanted the same experience on this board. The layout was already saved as JSON, so I standardized that. Every board and panel uses the same shape, with a schema number, a name, and panels that each have a type, source, metric, title, and place on the grid. If a field is missing, the server fills in an id or a default size. A panel has to be a stat, table, chart, or header. After that, I allowed the whole document to be read and replaced as JSON.
-  </p>
-
-  <p>
-    Then, I put MCP on it. The tools can read and write the layout JSON.
+    I really like the way Grafana lets you import and export a dashboard as JSON, and I like having a chat edit that JSON directly. I wanted the same experience on this board. The layout was already saved as JSON, so I standardized that. Every board and panel uses the same shape, with a schema number, a name, and panels that each have a type, source, metric, title, and place on the grid. If a field is missing, the server fills in an id or a default size. A panel has to be a stat, table, chart, or header. After that, I allowed the whole document to be read and replaced as JSON, and then I put MCP on top of those same operations.
   </p>
 
   <p>
