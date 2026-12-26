@@ -1,0 +1,49 @@
+<article class="blog-post">
+
+  <h1>Why I Built My Own Dashboard for Stark Taste</h1>
+
+  <p class="post-meta">12/26/2026 &middot; Harrison Stark</p>
+
+  <p>
+    Stark Taste started showing up in a lot of different places. The numbers live on nearly a dozen different websites and apps, and each one has its own login. If I wanted to know how the app was doing, I had to open all of those tabs and try to keep the picture in my head. If I wanted a friend to see the same thing, they would need every one of those logins, or access to each page, and they would have to remember them or save them somewhere. After a while, that got old, and I wanted one private page I could open, look at, and close.
+  </p>
+
+  <p>
+    I was not trying to watch a whole group of machines. I just wanted to check one app and know how it was doing. The usual tool for this kind of thing is Grafana, and Grafana is a good tool. People run real monitoring setups on it. When I looked at using it though, it felt like more work than I needed just to check one app. There is setup, there are data sources, and there is a store of old numbers. That is useful when you need history and alerts. I mostly wanted to see today's numbers.
+  </p>
+
+  <h2>What I ended up building</h2>
+
+  <p>
+    I built a small board for myself. When I open it, or when I hit reload, it pulls the live numbers from those places. It does not save a pile of old numbers, and there is no date picker. If I want to know how things look right now, I refresh the page. The board shows the social media, store, site, and app numbers together, which used to mean opening all of those pages one by one.
+  </p>
+
+  <p>
+    If a new number starts to matter, I can add a panel for it. If one page starts to feel crowded, I can make another named board. I wanted to be able to do that without turning a check into its own project. The board is a good one stop shop when I just want to see everything together. If I want to dig into something specific, like web metrics, I can always go to Cloudflare Pages. The board is private, so I can get in, see how things look, and get back to work.
+  </p>
+
+  <h2>Why I did it this way</h2>
+
+  <p>
+    Sure, Grafana is still the right call when you need history, alerts, and a team watching a system. This was a smaller job than that. I wanted a page for one app, and I wanted it to stay small enough that I would actually use it. A tool I do not open is not very useful, even if it can do more.
+  </p>
+
+  <p>
+    I hope to keep adding numbers as Stark Taste grows, and I hope the board stays simple while I do that. For now, I can open one page and see how the app looks, which is what I wanted when I started.
+  </p>
+
+  <h2>Technical addendum</h2>
+
+  <p>
+    I really like the way Grafana lets you import and export a dashboard as JSON, and I like having a chat edit that JSON directly. I wanted the same experience on this board. The layout was already saved as JSON, so I standardized that. Every board and panel uses the same shape, with a schema number, a name, and panels that each have a type, source, metric, title, and place on the grid. If a field is missing, the server fills in an id or a default size. A panel has to be a stat, table, chart, or header. After that, I allowed the whole document to be read and replaced as JSON, and then I put MCP on top of those same operations.
+  </p>
+
+  <p>
+    I connected that MCP server to the chat I was using to work on the board, and at first it could list the boards, read the full JSON, and replace it. That helped, but it still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had it add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also create, rename, and delete boards, and add, update, and remove panels.
+  </p>
+
+  <p>
+    That made the later work a lot faster. When a 7 day chart was showing one day instead of the sum, it could query the panel, see the payload, and fix it. When TikTok 7 day views were failing, it could see the error from the live query and change the fields it asked for. I still look at the page myself, but it can check the same numbers without me copying them over.
+  </p>
+
+</article>
