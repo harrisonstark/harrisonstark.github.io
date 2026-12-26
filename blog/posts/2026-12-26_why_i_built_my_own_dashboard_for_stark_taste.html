@@ -39,7 +39,7 @@
   </p>
 
   <p>
-    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. If MCP_TOKEN is not set, that endpoint does not answer. A chat has to send that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because a chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
+    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. If MCP_TOKEN is not set, that endpoint does not answer. A chat has to send that token in an Authorization header. The token is separate from the dashboard password. The browser login cookie is not used here, because a chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
   </p>
 
   <p>
