@@ -39,15 +39,15 @@
   </p>
 
   <p>
-    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. If MCP_TOKEN is not set, that endpoint does not answer. A chat has to send that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
+    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. If MCP_TOKEN is not set, that endpoint does not answer. A chat has to send that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because a chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
   </p>
 
   <p>
-    I connected that MCP server to this chat, and at first it could list the boards, read the full JSON, and replace it. That helped, but the chat still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had the chat add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also create, rename, and delete boards, and add, update, and remove panels.
+    I connected that MCP server to the chat I was using to work on the board, and at first it could list the boards, read the full JSON, and replace it. That helped, but it still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had it add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also create, rename, and delete boards, and add, update, and remove panels.
   </p>
 
   <p>
-    That made the later work a lot faster. When a 7 day chart was showing one day instead of the sum, the chat could query the panel, see the payload, and fix it. When TikTok 7 day views were failing, it could see the error from the live query and change the fields it asked for. I still look at the page myself, but the chat can check the same numbers without me copying them over.
+    That made the later work a lot faster. When a 7 day chart was showing one day instead of the sum, it could query the panel, see the payload, and fix it. When TikTok 7 day views were failing, it could see the error from the live query and change the fields it asked for. I still look at the page myself, but it can check the same numbers without me copying them over.
   </p>
 
   <h2>Addendum: From Harrison's Dashboard Development Agent</h2>
