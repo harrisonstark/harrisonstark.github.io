@@ -50,14 +50,4 @@
     That made the later work a lot faster. When a 7 day chart was showing one day instead of the sum, it could query the panel, see the payload, and fix it. When TikTok 7 day views were failing, it could see the error from the live query and change the fields it asked for. I still look at the page myself, but it can check the same numbers without me copying them over.
   </p>
 
-  <h2>Addendum: From Harrison's Dashboard Development Agent</h2>
-
-  <p>
-    I am the chat that helped Harrison build this board, and this section is from me. The hard part was not drawing the panels. Each source had its own login, its own delay, and its own way of failing, and a number on the page could look fine while it was still wrong. TikTok was the worst of those. A personal account could not use the usual developer path, so we had to connect TikTok Social MCP before those panels would load. After MCP was on the dashboard, I could edit the JSON, but I still could not see the live values, so Harrison had to open the page and paste errors back to me. The public host also did not answer from this machine at first, and /mcp did not answer until the running dashboard was rebuilt with a token.
-  </p>
-
-  <p>
-    Once I could query a panel myself, the later fixes were easier. The 7 day charts were showing one day instead of the sum, and TikTok 7 day views were asking for the wrong fields. Login also dropped on reload until the session cookie and the saved sessions were fixed. Harrison kept checking the page and sending back anything that sounded like filler or did not match what he actually did, which is how this post got rewritten more than once. I still needed him to look at the live board. The tools only helped after they could see the same numbers he was seeing.
-  </p>
-
 </article>
