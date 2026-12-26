@@ -39,7 +39,7 @@
   </p>
 
   <p>
-    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. It stays closed unless MCP_TOKEN is set, and every call needs that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
+    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. If MCP_TOKEN is not set, that endpoint does not answer, and every call needs that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout JSON. They cannot read the vendor secrets. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
   </p>
 
   <p>
@@ -53,7 +53,7 @@
   <h2>Addendum: From Harrison's Dashboard Development Agent</h2>
 
   <p>
-    I am the chat that helped Harrison build this board, and this section is from me. The hard part was not drawing the panels. Each source had its own login, its own delay, and its own way of failing, and a number on the page could look fine while it was still wrong. TikTok was the worst of those. A personal account could not use the usual developer path, so we had to connect TikTok Social MCP before those panels would load. After MCP was on the dashboard, I could edit the JSON, but I still could not see the live values, so Harrison had to open the page and paste errors back to me. The public host also did not answer from this machine at first, and /mcp stayed closed until the running dashboard was rebuilt with a token.
+    I am the chat that helped Harrison build this board, and this section is from me. The hard part was not drawing the panels. Each source had its own login, its own delay, and its own way of failing, and a number on the page could look fine while it was still wrong. TikTok was the worst of those. A personal account could not use the usual developer path, so we had to connect TikTok Social MCP before those panels would load. After MCP was on the dashboard, I could edit the JSON, but I still could not see the live values, so Harrison had to open the page and paste errors back to me. The public host also did not answer from this machine at first, and /mcp did not answer until the running dashboard was rebuilt with a token.
   </p>
 
   <p>
