@@ -35,11 +35,15 @@
   <h2>Technical addendum</h2>
 
   <p>
-    After the board was working, I added an MCP endpoint so a chat could edit it. MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. It stays closed unless MCP_TOKEN is set, and every call needs that token in an Authorization header. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout in data/dashboards.json. They cannot read the vendor secrets in .env.
+    I really like the way Grafana lets you import and export a dashboard as JSON, and I like having a chat edit that JSON directly. I wanted the same experience on this board. The layout was already saved in data/dashboards.json, so I standardized that file. Every board and panel uses the same shape, with a schema number, a name, and panels that each have a type, source, metric, title, and place on the grid. If a field is missing, the server fills in an id or a default size, and it rejects a panel type it does not know. After that I allowed the whole document to be read and replaced as JSON, and then I put MCP on top of those same operations.
   </p>
 
   <p>
-    I connected that MCP server to this chat, and at first it could list the boards and change the JSON. That helped, but the chat still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had the chat add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also add, update, and remove panels.
+    MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. It stays closed unless MCP_TOKEN is set, and every call needs that token in an Authorization header. The token is separate from the dashboard password, and it has to be at least 16 characters. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout in data/dashboards.json. They cannot read the vendor secrets in .env. If the dashboard sits behind nginx, nginx has to forward /mcp and that Authorization header.
+  </p>
+
+  <p>
+    I connected that MCP server to this chat, and at first it could list the boards, read the full JSON, and replace it. That helped, but the chat still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had the chat add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also create, rename, and delete boards, and add, update, and remove panels.
   </p>
 
   <p>
