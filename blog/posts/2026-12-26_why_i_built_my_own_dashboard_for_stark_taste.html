@@ -25,11 +25,25 @@
   <h2>Why I did it this way</h2>
 
   <p>
-    Sure, Grafana is still the right call when you need history, alerts, and a team watching a system. This was a smaller job than that. I wanted a page for one app, and I wanted it to stay small enough that I would actually use it. I think that is the part that mattered most. A tool I do not open is not very useful, even if it can do more.
+    Sure, Grafana is still the right call when you need history, alerts, and a team watching a system. This was a smaller job than that. I wanted a page for one app, and I wanted it to stay small enough that I would actually use it. A tool I do not open is not very useful, even if it can do more.
   </p>
 
   <p>
     I hope to keep adding numbers as Stark Taste grows, and I hope the board stays simple while I do that. For now I can open one page in the morning and see how the app looks, which is what I wanted when I started.
+  </p>
+
+  <h2>Technical addendum</h2>
+
+  <p>
+    After the board was working, I added an MCP endpoint so a chat could edit it. MCP is a way for a chat to call tools on a server. The dashboard exposes that at /mcp. It stays closed unless MCP_TOKEN is set, and every call needs that token in an Authorization header. The browser login cookie is not used here, because the chat cannot log in the way I do. The tools can read and write the layout in data/dashboards.json. They cannot read the vendor secrets in .env.
+  </p>
+
+  <p>
+    I connected that MCP server to this chat, and at first it could list the boards and change the JSON. That helped, but the chat still could not see what a panel was actually showing. If a number looked wrong, I had to open the page, read the error or the value, and paste it back. I had the chat add more tools for itself. It can now read the catalog of sources and metrics, run a live query, query one panel, or query a whole dashboard. It can also add, update, and remove panels.
+  </p>
+
+  <p>
+    That made the later work a lot faster. When a 7 day chart was showing one day instead of the sum, the chat could query the panel, see the payload, and fix it. When TikTok 7 day views were failing, it could see the error from the live query and change the fields it asked for. I still look at the page myself, but the chat can check the same numbers without me copying them over.
   </p>
 
 </article>
